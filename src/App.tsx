@@ -18,6 +18,8 @@ import { SecondBrainPage } from './pages/SecondBrainPage';
 import { MonthlyReviewPage } from './pages/MonthlyReviewPage';
 import { AiPromptGeneratorPage } from './pages/AiPromptGeneratorPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { GuidePage } from './pages/GuidePage';
+import { TourProvider } from './contexts/TourContext';
 
 // Protected Route Component
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -46,33 +48,36 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <BusinessTargetsProvider>
-          <Routes>
-            {/* Public login route */}
-            <Route path="/login" element={<LoginPage />} />
+          <TourProvider>
+            <Routes>
+              {/* Public login route */}
+              <Route path="/login" element={<LoginPage />} />
 
-            {/* Protected Life OS Funnel application routes */}
-            <Route
-              path="/"
-              element={
-                <ProtectedRoute>
-                  <AppLayout />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<DashboardPage />} />
-              <Route path="north-star" element={<NorthStarPage />} />
-              <Route path="target-hierarchy" element={<TargetHierarchyPage />} />
-              <Route path="execution" element={<ExecutionPage />} />
-              <Route path="habit-tracker" element={<HabitTrackerPage />} />
-              <Route path="second-brain" element={<SecondBrainPage />} />
-              <Route path="monthly-review" element={<MonthlyReviewPage />} />
-              <Route path="ai-prompt" element={<AiPromptGeneratorPage />} />
-              <Route path="settings" element={<SettingsPage />} />
-            </Route>
+              {/* Protected Life OS Funnel application routes */}
+              <Route
+                path="/"
+                element={
+                  <ProtectedRoute>
+                    <AppLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<DashboardPage />} />
+                <Route path="north-star" element={<NorthStarPage />} />
+                <Route path="target-hierarchy" element={<TargetHierarchyPage />} />
+                <Route path="execution" element={<ExecutionPage />} />
+                <Route path="habit-tracker" element={<HabitTrackerPage />} />
+                <Route path="second-brain" element={<SecondBrainPage />} />
+                <Route path="monthly-review" element={<MonthlyReviewPage />} />
+                <Route path="ai-prompt" element={<AiPromptGeneratorPage />} />
+                <Route path="panduan" element={<GuidePage />} />
+                <Route path="settings" element={<SettingsPage />} />
+              </Route>
 
-            {/* Catch-all route */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+              {/* Catch-all route */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </TourProvider>
         </BusinessTargetsProvider>
       </AuthProvider>
     </BrowserRouter>

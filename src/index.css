@@ -21,13 +21,21 @@
     --color-text-secondary: #94A3B8;
   }
 
+  html {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #071B35;
     color: #F8FAFC;
     min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgba(34, 211, 238, 0.14);
   }
 
   /* Custom scrollbar matching dark navy theme */
@@ -45,6 +53,15 @@
   ::-webkit-scrollbar-thumb:hover {
     background: #0EA5E9;
   }
+}
+
+/* Mobile safe-area helper classes */
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
 /* Glass and glow visual utilities */
